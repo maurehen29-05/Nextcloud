@@ -1,0 +1,29 @@
+services: 
+  aplicacion:
+   image: nextcloud:latest
+   container_name: nextcloud-app
+   ports:
+    - "9000:80"
+   environment:
+     MYSQL_DATABASE: nextcloud
+     MYSQL_USER: nextcloud
+     MYSQL_PASSWORD: mau1234
+     MYSQL_HOST: db
+   volumes:
+    - nextcloud:/var/www/html
+
+  db:
+    image: mysql:8.0
+    container_name: nextcloud-db
+    environment:
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: mau1234
+      MYSQL_ROOT_PASSWORD: root1234
+    volumes:
+    - nextcloud-db:/var/lib/mysql  
+
+volumes:
+  nextcloud:
+  nextcloud-db:
+
